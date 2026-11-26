@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b19">
+  <title>FORKED — Every Choice Creates a Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="FORKED home"><span class="brand-mark">F</span> FORKED<span class="brand-dot">.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="play">Play</button>
+      <button class="nav-link" data-page="create">Create</button>
+      <button class="nav-link" data-page="statistics">Statistics</button>
+      <button class="nav-link" data-page="about">About</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      <button class="menu-button" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> YOUR NEXT DECISION IS WAITING</div>
+          <h1>One choice.<br><span class="gradient-text">Two realities.</span></h1>
+          <p class="hero-description">Every path leads somewhere. Explore impossible choices, discover what others would do, and see the story behind the road not taken.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-page="play">Start choosing <span>↗</span></button>
+            <button class="button button-ghost" data-page="about">Discover FORKED</button>
+          </div>
+          <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>◈</i><i>✧</i></div><span><strong id="heroChoiceCount">0</strong> choices made on this device</span></div>
+        </div>
+        <div class="hero-art" aria-label="Two glowing paths splitting into the distance">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="art-label label-a"><span>PATH A</span><b>THE UNKNOWN</b></div>
+          <div class="art-label label-b"><span>PATH B</span><b>THE POSSIBLE</b></div>
+          <div class="fork-scene"><div class="road road-left"></div><div class="road road-right"></div><div class="road-center"></div><div class="scene-glow"></div></div>
+          <div class="floating-chip chip-top">✦ &nbsp; MAKE IT COUNT</div>
+          <div class="floating-chip chip-bottom">01 / INFINITE POSSIBILITIES</div>
+        </div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</span><h2>Choose your kind of dilemma</h2></div><button class="text-button" data-page="play">Explore all <span>→</span></button></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-action" data-mode="random" tabindex="0" role="button"><div class="feature-icon violet">⟡</div><h3>Random Dilemmas</h3><p>Jump into one unexpected, difficult choice.</p><span class="feature-cta">Try a random dilemma ↗</span></article>
+        <article class="feature-card feature-action" data-mode="daily" tabindex="0" role="button"><div class="feature-icon blue">◉</div><h3>Daily Challenge</h3><p>One shared challenge for today. Your answer is yours.</p><span class="feature-cta">Play today's challenge ↗</span></article>
+        <article class="feature-card feature-action" data-mode="whatif" tabindex="0" role="button"><div class="feature-icon pink">↗</div><h3>What If?</h3><p>Every choice reveals both your path and the road not taken.</p><span class="feature-cta">Explore both paths ↗</span></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-play">
+      <div class="page-intro"><span class="eyebrow">THE MOMENT OF TRUTH</span><h1>What would <span class="gradient-text">you choose?</span></h1><p>There are no right answers. Just your answer.</p></div>
+      <div class="dilemma-toolbar"><span class="counter" id="dilemmaCounter">DILEMMA 01 / 42</span><div class="toolbar-actions"><button class="button button-small button-ghost" id="restartSession">↻ Restart</button><button class="button button-small button-ghost" id="dailyButton">✦ Daily challenge</button></div></div>
+      <div class="session-progress"><div class="progress-meta"><span>YOUR JOURNEY</span><span id="progressLabel">0 / 42 completed</span></div><div class="progress-track"><i id="progressFill"></i></div></div>
+      <article class="dilemma-card" id="dilemmaCard">
+        <div class="dilemma-question" id="dilemmaQuestion">Which path would you take?</div>
+        <div class="choice-grid" id="choiceGrid">
+          <button class="choice-card choice-a" data-choice="A"><span class="choice-symbol">🌍</span><span class="choice-tag">PATH A</span><strong id="optionATitle">Travel the world</strong><span class="choice-desc" id="optionADesc">Explore different countries</span><span class="choose-hint">Choose this path <b>↗</b></span></button>
+          <div class="versus">OR</div>
+          <button class="choice-card choice-b" data-choice="B"><span class="choice-symbol">💰</span><span class="choice-tag">PATH B</span><strong id="optionBTitle">Become a millionaire</strong><span class="choice-desc" id="optionBDesc">Build a life of opportunity</span><span class="choose-hint">Choose this path <b>↗</b></span></button>
+        </div>
+        <div class="result-panel hidden" id="resultPanel">
+          <div class="result-title"><span class="success-mark">✓</span><div><span class="eyebrow">DECISION LOCKED IN</span><h2 id="resultHeading">You chose your path.</h2></div></div>
+          <div class="story-grid"><div class="story-card selected-story"><span class="story-label">YOUR PATH</span><h3 id="chosenTitle"></h3><p id="chosenStory"></p></div><div class="story-card alternate-story"><span class="story-label">THE ROAD NOT TAKEN</span><h3 id="alternateTitle"></h3><p id="alternateStory"></p></div></div>
+          <div class="result-footer"><div class="vote-stat"><span>Community split (local demo)</span><div class="vote-bar"><i id="voteBarA"></i><i id="voteBarB"></i></div><small id="votePercentages">A 50% · B 50%</small></div><button class="button button-primary" id="nextDilemma">Next dilemma ↗</button></div>
+        </div>
+      </article>
+      <section class="session-report hidden" id="sessionReport">
+        <div class="report-celebration">✦</div>
+        <span class="eyebrow">ALL 42 DILEMMAS COMPLETED</span>
+        <h2>Your choice <span class="gradient-text">report.</span></h2>
+        <p class="report-subtitle">Every answer is part of your story. Here's how your decisions added up.</p>
+        <div class="report-stats">
+          <div><small>COMPLETED</small><strong id="reportTotal">42</strong></div>
+          <div><small>PATH A</small><strong id="reportA">0</strong></div>
+          <div><small>PATH B</small><strong id="reportB">0</strong></div>
+        </div>
+        <div class="report-split">
+          <div><span>PATH A</span><b id="reportPercentA">0%</b></div>
+          <div class="report-track"><i id="reportBarA"></i><i id="reportBarB"></i></div>
+          <div><span>PATH B</span><b id="reportPercentB">0%</b></div>
+        </div>
+        <h3 id="reportTendency">Your decision style</h3>
+        <div class="report-list" id="reportList"></div>
+        <button class="button button-primary report-restart" id="restartFromReport">↻ Restart the 42 dilemmas</button>
+      </section>
+      <div class="play-bottom"><span>✦ &nbsp; Trust your instinct.</span><button class="text-button" id="randomButton">Back to first dilemma ↗</button></div>
+    </section>
+
+    <section class="page" id="page-create">
+      <div class="page-intro"><span class="eyebrow">YOUR IMAGINATION, YOUR RULES</span><h1>Create a <span class="gradient-text">dilemma.</span></h1><p>Put the community between two interesting paths.</p></div>
+      <form class="create-form" id="createForm">
+        <label class="field-label">YOUR QUESTION<input id="newQuestion" maxlength="100" placeholder="Would you rather...?" required></label>
+        <div class="form-two">
+          <label class="field-label">OPTION A<input id="newOptionA" maxlength="55" placeholder="Choose the first path" required><textarea id="newDescA" maxlength="120" placeholder="A short description (optional)"></textarea></label>
+          <label class="field-label">OPTION B<input id="newOptionB" maxlength="55" placeholder="Choose the second path" required><textarea id="newDescB" maxlength="120" placeholder="A short description (optional)"></textarea></label>
+        </div>
+        <button class="button button-primary" type="submit">Create dilemma <span>↗</span></button>
+        <p class="form-note" id="createMessage" role="status">Your dilemma will be saved in this browser.</p>
+      </form>
+      <div class="section-heading compact-heading"><div><span class="eyebrow">MADE BY YOU</span><h2>Your dilemmas</h2></div></div>
+      <div class="user-dilemmas" id="userDilemmas"><p class="empty-state">Your creations will appear here.</p></div>
+    </section>
+
+    <section class="page" id="page-statistics">
+      <div class="page-intro"><span class="eyebrow">THE CROWD HAS SPOKEN</span><h1>Choice <span class="gradient-text">statistics.</span></h1><p>A snapshot of the decisions made in this browser.</p></div>
+      <div class="stats-overview">
+        <div class="stat-card"><span>Total choices</span><strong id="statTotal">0</strong><small>On this device</small></div>
+        <div class="stat-card"><span>Path A picks</span><strong id="statA">0</strong><small>First option</small></div>
+        <div class="stat-card"><span>Path B picks</span><strong id="statB">0</strong><small>Second option</small></div>
+      </div>
+      <div class="stats-detail"><div class="section-heading compact-heading"><div><span class="eyebrow">YOUR DECISION STYLE</span><h2>Which path do you lean toward?</h2></div></div><div class="big-split"><div class="split-number"><span>PATH A</span><strong id="bigPercentA">—</strong></div><div class="split-track"><i id="bigBarA"></i><i id="bigBarB"></i></div><div class="split-number align-right"><span>PATH B</span><strong id="bigPercentB">—</strong></div></div><p class="privacy-note">These are your personal choices on this browser. Visitor traffic is measured separately in the private FORKED Analytics dashboard.</p></div>
+      <button class="button button-ghost reset-button" id="resetStats">Reset my local statistics</button>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="page-intro"><span class="eyebrow">THE IDEA BEHIND THE FORK</span><h1>Every choice creates <span class="gradient-text">a story.</span></h1><p>FORKED is a small experiment in curiosity, imagination, and the paths we take.</p></div>
+      <div class="about-layout"><div class="about-visual"><div class="about-big-f">F<span>.</span></div><div class="about-orbit"></div></div><div class="about-copy"><h2>There is more than one way forward.</h2><p>Some choices are easy. Others make us pause. FORKED turns those little “what if?” moments into a playful experience.</p><p>Pick a side, explore both possibilities, and see how your choices compare with your own past decisions.</p><div class="about-values"><span>✦ Curiosity first</span><span>✦ No wrong answers</span><span>✦ Stories over scores</span></div><button class="button button-primary" data-page="play">Make your first choice ↗</button></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#" data-page="home">FORKED<span class="brand-dot">.</span></a><span>Every choice creates a story.</span><span>© <span id="year"></span> FORKED</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="analytics-config.js"></script>
+  <script src="analytics.js"></script>
+  <script src="script.js"></script></body>
+</html>
